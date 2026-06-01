@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Divine Devotional Hits</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hidden HTML5 Video Element serving as our Media Engine -->
+    <video id="media-engine" style="display: none;" preload="metadata"></video>
+
+    <!-- Main Spotify Container Grid -->
+    <div class="spotify-container">
+        
+        <!-- 1. LEFT SIDEBAR PANEL -->
+        <aside class="sidebar">
+            <!-- Logo Section -->
+            <div class="logo-container">
+                <i class="fa-brands fa-spotify spotify-logo-icon"></i>
+                <span class="logo-text">Spotify<sup>®</sup></span>
+            </div>
+
+            <!-- Main Navigation Links -->
+            <nav class="sidebar-nav card-section">
+                <ul>
+                    <li class="nav-item active" id="nav-home">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Home</span>
+                    </li>
+                    <li class="nav-item" id="nav-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Search</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Library & Playlists Section -->
+            <div class="library-container card-section flex-grow">
+                <div class="library-header">
+                    <div class="library-header-left">
+                        <i class="fa-solid fa-lines-leaning"></i>
+                        <span>Your Library</span>
+                    </div>
+                    <button class="icon-btn-small" id="btn-create-playlist" title="Create Playlist">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <!-- Custom Tags / Tabs -->
+                <div class="library-tags">
+                    <span class="lib-tag active" id="tag-all">Playlists</span>
+                    <span class="lib-tag" id="tag-artists">Artists</span>
+                </div>
+
+                <!-- Scrollable Playlists / Library items list -->
+                <div class="library-scroll-list">
+                    <!-- Liked Songs Playlist Quick Access Card -->
+                    <div class="library-item" id="lib-liked-songs">
+                        <div class="liked-cover-art">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <div class="library-item-info">
+                            <span class="lib-item-title">Liked Songs</span>
+                            <span class="lib-item-subtitle"><i class="fa-solid fa-thumbtack pin-icon"></i> Playlist • <span id="liked-count-sidebar">0</span> songs</span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Playlists and Standard Playlists Container -->
+                    <div id="playlists-list-container">
+                        <!-- Playlists will be injected here by app.js -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. MAIN CENTER SCROLLABLE VIEWPORT -->
+        <main class="main-content" id="main-content-viewport">
+            <!-- Dynamic Background Gradient Backdrop -->
+            <div class="gradient-backdrop" id="gradient-backdrop"></div>
+
+            <!-- Top Floating Header/Navbar -->
+            <header class="top-navbar">
+                <div class="nav-arrows">
+                    <button class="nav-arrow-btn" id="nav-back-btn" title="Go back"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="nav-arrow-btn" id="nav-forward-btn" title="Go forward"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <!-- Search Input Panel (hidden/visible dynamically) -->
+                <div class="search-input-wrapper" id="search-bar-container" style="display: none;">
+                    <i class="fa-solid fa-magnifying-glass search-field-icon"></i>
+                    <input type="text" id="search-input-field" placeholder="What do you want to listen to?" autocomplete="off">
+                    <button class="clear-search-btn" id="btn-clear-search" style="display: none;"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <!-- User Profile and Actions -->
+                <div class="top-bar-actions">
+                    <button class="premium-badge-btn">Explore Premium</button>
+                    <a href="https://github.com" target="_blank" class="install-app-btn"><i class="fa-regular fa-circle-down"></i> Install App</a>
+                    <div class="user-profile-badge" id="user-profile-trigger">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User Avatar" class="user-avatar">
+                        <span class="user-name">Devotee</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW A: HOME VIEW CONTAINER -->
+            <section class="content-view active" id="view-home">
+                <!-- Welcome greeting -->
+                <h1 class="welcome-heading" id="welcome-greeting">Good evening</h1>
+
+                <!-- Recently Played Grid (6 items) -->
+                <div class="recently-played-grid" id="recently-played-container">
+                    <!-- Injected by app.js -->
+                </div>
+
+                <!-- Categories / Deity Shelves -->
+                <div class="shelf-section" id="shelf-amman">
+                    <div class="shelf-header">
+                        <h2>Divine Amman Hits</h2>
+                        <span class="see-all-link" data-shelf="amman">Show all</span>
+                    </div>
+                    <div class="songs-carousel" id="carousel-amman">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+
+                <div class="shelf-section" id="shelf-shiva-murugan">
+                    <div class="shelf-header">
+                        <h2>Lord Shiva & Murugan</h2>
+                        <span class="see-all-link" data-shelf="shiva-murugan">Show all</span>
+                    </div>
+                    <div class="songs-carousel" id="carousel-shiva-murugan">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+
+                <div class="shelf-section" id="shelf-stotrams">
+                    <div class="shelf-header">
+                        <h2>Stotrams & Chantings</h2>
+                        <span class="see-all-link" data-shelf="stotrams">Show all</span>
+                    </div>
+                    <div class="songs-carousel" id="carousel-stotrams">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW B: SEARCH VIEW CONTAINER -->
+            <section class="content-view" id="view-search" style="display: none;">
+                <!-- Default browse genres (shown when search is empty) -->
+                <div id="search-default-categories">
+                    <h2 class="section-title">Browse all</h2>
+                    <div class="category-grid">
+                        <div class="category-card" style="background-color: rgb(39, 133, 106);" data-search-tag="amman">
+                            <h3>Amman Hits</h3>
+                            <img src="https://images.unsplash.com/photo-1544764200-d834fd210a23?auto=format&fit=crop&w=150&q=80" alt="Amman Category">
+                        </div>
+                        <div class="category-card" style="background-color: rgb(30, 50, 100);" data-search-tag="shiva">
+                            <h3>Lord Shiva</h3>
+                            <img src="https://images.unsplash.com/photo-1608976478549-34b8c9d4fffc?auto=format&fit=crop&w=150&q=80" alt="Shiva Category">
+                        </div>
+                        <div class="category-card" style="background-color: rgb(141, 103, 171);" data-search-tag="murugan">
+                            <h3>Lord Murugan</h3>
+                            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=150&q=80" alt="Murugan Category">
+                        </div>
+                        <div class="category-card" style="background-color: rgb(232, 17, 85);" data-search-tag="stotram">
+                            <h3>Chantings</h3>
+                            <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=150&q=80" alt="Stotram Category">
+                        </div>
+                        <div class="category-card" style="background-color: rgb(80, 155, 245);" data-search-tag="chithra">
+                            <h3>K. S. Chithra Hits</h3>
+                            <img src="https://images.unsplash.com/photo-1487180142328-054b783fc471?auto=format&fit=crop&w=150&q=80" alt="Chithra Hits">
+                        </div>
+                        <div class="category-card" style="background-color: rgb(186, 93, 7);" data-search-tag="tms">
+                            <h3>Golden Classics</h3>
+                            <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=150&q=80" alt="Golden Hits">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Search Results View -->
+                <div id="search-results-container" style="display: none;">
+                    <div class="search-results-split">
+                        <!-- Left: Top Result -->
+                        <div class="search-top-result">
+                            <h2>Top Result</h2>
+                            <div class="top-result-card" id="top-result-card-element">
+                                <!-- Injected dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Song Results -->
+                        <div class="search-songs-result">
+                            <h2>Songs</h2>
+                            <div class="song-results-rows-list" id="search-song-rows-container">
+                                <!-- Injected dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW C: DETAILED PLAYLIST / ALBUM VIEW -->
+            <section class="content-view" id="view-playlist-detail" style="display: none;">
+                <!-- Playlist Header Banner -->
+                <div class="playlist-detail-header">
+                    <div class="playlist-cover-wrapper">
+                        <!-- Cover art will be dynamically loaded or fallback -->
+                        <img src="" alt="Playlist Cover" id="detail-playlist-cover">
+                        <div class="liked-cover-large-icon" id="detail-liked-icon" style="display: none;">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="playlist-header-text">
+                        <span class="playlist-type-label">PLAYLIST</span>
+                        <h1 class="playlist-title-large" id="detail-playlist-name">Playlist Name</h1>
+                        <p class="playlist-description-text" id="detail-playlist-description">Description goes here.</p>
+                        <div class="playlist-meta-info">
+                            <span class="meta-creator">Spotify</span>
+                            <span class="dot-separator">•</span>
+                            <span class="meta-song-count" id="detail-playlist-song-count">0 songs</span>
+                            <span class="dot-separator">•</span>
+                            <span class="meta-duration" id="detail-playlist-runtime">0 min</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Play/Pause & Action Buttons -->
+                <div class="playlist-actions-row">
+                    <button class="circular-play-btn-large" id="detail-playlist-play-btn" title="Play Playlist">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                    <button class="heart-btn-large" id="detail-playlist-follow-btn" title="Add to Library">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="more-actions-btn" title="More options"><i class="fa-solid fa-ellipsis"></i></button>
+                </div>
+
+                <!-- Tracks Table Grid -->
+                <div class="tracks-table-container">
+                    <div class="tracks-table-header">
+                        <span class="col-num">#</span>
+                        <span class="col-title">Title</span>
+                        <span class="col-album">Album</span>
+                        <span class="col-actions"></span>
+                        <span class="col-time"><i class="fa-regular fa-clock"></i></span>
+                    </div>
+                    <div class="tracks-table-body" id="detail-tracks-rows-container">
+                        <!-- Injected by app.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW D: CANVAS VIDEO PLAYER (CINEMA VIEW) -->
+            <section class="content-view" id="view-video-canvas" style="display: none;">
+                <div class="canvas-panel-container">
+                    <!-- Main video view viewport -->
+                    <div class="video-viewport-wrapper">
+                        <!-- This is where the actual active video element will be appended when video canvas mode is on -->
+                        <div id="video-canvas-container">
+                            <!-- Visual placeholder structure when loading -->
+                        </div>
+                        
+                        <!-- Overlay elements -->
+                        <div class="video-overlay-gradient"></div>
+                        
+                        <div class="video-top-metadata">
+                            <span class="badge-live"><i class="fa-solid fa-circle animate-pulse"></i> CANVAS MODE</span>
+                            <h2 id="canvas-song-title">Song Title</h2>
+                            <p id="canvas-song-artist">Artist Name</p>
+                        </div>
+                        
+                        <!-- Interactive control prompts inside the video frame -->
+                        <div class="video-overlay-center-play" id="canvas-center-play-trigger">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                    </div>
+
+                    <!-- Right panel details inside Canvas View -->
+                    <div class="canvas-sidebar-details">
+                        <h3>About the Song</h3>
+                        <div class="canvas-song-card-meta">
+                            <img src="" alt="Album Artwork" id="canvas-info-artwork">
+                            <div class="canvas-meta-text">
+                                <h4 id="canvas-info-title">Song Title</h4>
+                                <p id="canvas-info-artist">Artist</p>
+                                <span class="badge-category" id="canvas-info-category">Category</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Lyrics Snippet inside Video view -->
+                        <div class="canvas-lyrics-teaser-card">
+                            <div class="teaser-header">
+                                <span>LYRICS PREVIEW</span>
+                                <button class="btn-lyrics-fullscreen" id="btn-canvas-to-lyrics">View Full Lyrics</button>
+                            </div>
+                            <div class="teaser-body-lyrics" id="canvas-lyrics-preview-container">
+                                <!-- Snippet of lyrics -->
+                                No lyrics available for this track. Toggle Lyrics tab to see full text.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW E: LYRICS TAB PANEL -->
+            <section class="content-view" id="view-lyrics" style="display: none;">
+                <div class="lyrics-view-wrapper">
+                    <div class="lyrics-header-sticky">
+                        <div class="lyrics-info-header">
+                            <img src="" alt="Album Art" class="lyrics-album-art" id="lyrics-track-art">
+                            <div class="lyrics-track-text">
+                                <h2 id="lyrics-track-title">Song Title</h2>
+                                <p id="lyrics-track-artist">Singer Details</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Realtime scrollable lyrics area -->
+                    <div class="lyrics-text-scrollable" id="lyrics-text-container">
+                        <!-- Dynamic lyrics rows will go here -->
+                        <div class="lyrics-line active-line">Aigiri Nandini Nanditha Medhini</div>
+                        <div class="lyrics-line">Viswa Vinodhini Nandinuthe</div>
+                        <div class="lyrics-line">Girivara Vindhya Sirodhini Vasini</div>
+                        <div class="lyrics-line">Vishnu Vilasini Jishnunuthe</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 3. RIGHT SIDEBAR PANEL (QUEUE & VISUALIZER) -->
+        <aside class="right-drawer" id="right-queue-drawer">
+            <div class="drawer-header">
+                <h3>Play Queue</h3>
+                <button class="icon-btn-small" id="btn-close-queue" title="Close queue"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <div class="drawer-scroll-area">
+                <!-- Visualizer section -->
+                <div class="visualizer-card">
+                    <span class="section-subtitle">AUDIO VISUALIZER</span>
+                    <div class="visualizer-bars-container" id="visualizer-container">
+                        <!-- 15 active visualizer bars -->
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                        <div class="vis-bar"></div>
+                    </div>
+                    <span class="visualizer-status-label" id="vis-status-text">Visualizer inactive</span>
+                </div>
+
+                <!-- Currently Playing -->
+                <div class="queue-section">
+                    <span class="queue-section-title">Now Playing</span>
+                    <div class="queue-item-card active-queue-item" id="queue-now-playing-card">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Next Up Queue -->
+                <div class="queue-section">
+                    <div class="queue-section-header">
+                        <span class="queue-section-title">Next In Queue</span>
+                        <button class="clear-queue-btn" id="btn-clear-queue">Clear</button>
+                    </div>
+                    <div class="queue-items-list" id="queue-next-up-list">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 4. BOTTOM PLAYER CONTROL BAR -->
+    <footer class="bottom-player-bar">
+        <!-- Left: Track Details Card -->
+        <div class="player-track-card">
+            <div class="player-album-art-wrapper">
+                <img src="" alt="Album Artwork" id="player-track-art">
+                <div class="mini-video-indicator" id="mini-video-mode-indicator" title="Canvas playing" style="display:none;">
+                    <i class="fa-solid fa-tv"></i>
+                </div>
+            </div>
+            <div class="player-track-meta">
+                <span class="player-track-title" id="player-track-title">Not Playing</span>
+                <span class="player-track-artist" id="player-track-artist">Select a song from library</span>
+            </div>
+            <button class="player-heart-btn" id="player-btn-like" title="Save to Liked Songs">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+        </div>
+
+        <!-- Center: Main Playback Controls and Seek bar -->
+        <div class="player-center-controls">
+            <!-- Action buttons -->
+            <div class="playback-buttons">
+                <button class="player-control-btn" id="control-shuffle" title="Enable Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+                <button class="player-control-btn" id="control-prev" title="Previous Song"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="player-control-play-btn" id="control-play-pause" title="Play"><i class="fa-solid fa-play"></i></button>
+                <button class="player-control-btn" id="control-next" title="Next Song"><i class="fa-solid fa-forward-step"></i></button>
+                <button class="player-control-btn" id="control-repeat" title="Enable Repeat"><i class="fa-solid fa-repeat"></i><span class="repeat-indicator-dot"></span></button>
+            </div>
+
+            <!-- Custom Seek bar slider -->
+            <div class="playback-progress-bar">
+                <span class="time-label" id="current-time-label">0:00</span>
+                <div class="seek-slider-container" id="seek-bar-track">
+                    <div class="seek-slider-progress" id="seek-bar-progress"></div>
+                    <div class="seek-slider-handle" id="seek-bar-thumb"></div>
+                    <input type="range" class="hidden-seek-input" id="seek-bar-range-input" min="0" max="100" value="0" step="0.1">
+                </div>
+                <span class="time-label" id="duration-time-label">0:00</span>
+            </div>
+        </div>
+
+        <!-- Right: Utility Controls & Volume Slider -->
+        <div class="player-right-utilities">
+            <!-- Lyrics Tab Toggle -->
+            <button class="player-utility-btn" id="utility-lyrics" title="Lyrics">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <!-- Queue Drawer Toggle -->
+            <button class="player-utility-btn" id="utility-queue" title="Play Queue">
+                <i class="fa-solid fa-list-ul"></i>
+            </button>
+            <!-- Video Canvas Mode Toggle -->
+            <button class="player-utility-btn video-toggle-btn" id="utility-video-canvas" title="Toggle Canvas Video Mode">
+                <i class="fa-solid fa-tv"></i>
+                <div class="canvas-active-dot" id="canvas-indicator-dot"></div>
+            </button>
+            <!-- Volume Controls -->
+            <div class="volume-control-wrapper">
+                <button class="player-utility-btn" id="utility-volume" title="Mute">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <div class="volume-slider-container" id="volume-bar-track">
+                    <div class="volume-slider-progress" id="volume-bar-progress"></div>
+                    <div class="volume-slider-handle" id="volume-bar-thumb"></div>
+                    <input type="range" class="hidden-volume-input" id="volume-bar-range-input" min="0" max="1" value="0.7" step="0.01">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Premium Custom Modal Dialog (for custom playlist name prompt) -->
+    <div class="modal-overlay" id="playlist-modal" style="display: none;">
+        <div class="playlist-modal-card">
+            <h3>Create Playlist</h3>
+            <p>Give your new playlist a title and start building your ultimate collection.</p>
+            <div class="modal-input-group">
+                <input type="text" id="playlist-name-input" placeholder="My Playlist #1" maxlength="32" autocomplete="off">
+            </div>
+            <div class="modal-actions-row">
+                <button class="btn-secondary" id="modal-cancel-btn">Cancel</button>
+                <button class="btn-primary" id="modal-create-btn">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
